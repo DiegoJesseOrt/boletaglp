@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cotizaciones | Corporación Grecos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <h3>Panel de Control</h3>
+            <div class="logo-upload" onclick="document.getElementById('logoInput').click()">
+                <input type="file" id="logoInput" accept="image/*" onchange="previewLogo(event)" hidden>
+                <img id="logoPreview" src="" alt="Vista previa logo" style="display:none;">
+                <span id="uploadLabel">Subir Logo Empresa</span>
+            </div>
+            
+            <div class="config-panel">
+                <label>Proveedor</label>
+                <input type="text" id="proveedor" value="CORPORACION GRECOS S.R.L.">
+                
+                <label>Fecha Emisión</label>
+                <input type="text" id="fechaEmision" value="06 de Febrero, 2026">
+                
+                <label>Fecha Vencimiento</label>
+                <input type="text" id="fechaVence" value="21/02/2026">
+
+                <label>N° de Cuotas</label>
+                <input type="text" id="numCuotas" value="1 cuota">
+            </div>
+            
+            <button class="btn-primary" onclick="exportPDF()">GENERAR DOCUMENTO</button>
+        </aside>
+
+        <main class="preview-area">
+            <div class="document-page" id="documentContent">
+                <header class="doc-header">
+                    <div class="header-left">
+                        <h2 id="view-proveedor">CORPORACION GRECOS S.R.L.</h2>
+                        <p>Cotización de Productos G.L.P.</p>
+                    </div>
+                </header>
+
+                <table class="styled-table" id="productTable">
+                    <thead>
+                        <tr>
+                            <th>Cant.</th>
+                            <th>Unidad</th>
+                            <th>Descripción</th>
+                            <th>V. Unitario</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="number" class="qty" value="25.00" step="0.01"></td>
+                            <td>CILINDRO</td>
+                            <td>DE G.L.P. X 10 KG.</td>
+                            <td><input type="number" class="price" value="48.75" step="0.0001"></td>
+                            <td class="row-total">0.00</td>
+                        </tr>
+                        <tr>
+                            <td><input type="number" class="qty" value="1.00" step="0.01"></td>
+                            <td>CILINDRO</td>
+                            <td>DE G.L.P. X 45 KG.</td>
+                            <td><input type="number" class="price" value="215.30" step="0.0001"></td>
+                            <td class="row-total">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="footer-grid">
+                    <div class="conditions">
+                        <h4>Condiciones de Pago</h4>
+                        <p>• Forma de pago: Crédito</p>
+                        <p>• Monto pendiente: S/ <span id="view-monto-pend">0.00</span></p>
+                        <p>• Número de cuotas: <span id="view-cuotas">1 cuota</span></p>
+                        <p>• Fecha vencimiento: <span id="view-vence">21/01/2026</span></p>
+                    </div>
+                    <div class="totals">
+                        <div class="total-row"><span>Sub Total:</span><span id="subtotal">0.00</span></div>
+                        <div class="total-row"><span>IGV (18%):</span><span id="igv">0.00</span></div>
+                        <div class="total-row grand"><span>Total:</span><span id="total">0.00</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
